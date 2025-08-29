@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Building Geocaching - Bois d'Havré</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, #4caf50, #2e7d32);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 20px 30px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.4);
+      max-width: 400px;
+    }
+    h1 {
+      margin-bottom: 10px;
+      font-size: 1.8em;
+    }
+    input {
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      margin: 10px 0;
+      width: 80%;
+      font-size: 1em;
+    }
+    button {
+      background: #ffca28;
+      color: black;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 1.1em;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #ffc107;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 1.3em;
+      font-weight: bold;
+      color: #ffeb3b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎯 Geocaching au Bois d'Havré</h1>
+    <p>Entrez votre prénom et découvrez votre équipe :</p>
+    <input type="text" id="name" placeholder="Votre prénom">
+    <br>
+    <button onclick="tirerEquipe()">Tirer au sort</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    // Préparer les équipes (4,4,3)
+    let distribution = [1,1,1,1,2,2,2,2,3,3,3];
+    distribution = distribution.sort(() => Math.random() - 0.5);
+
+    function tirerEquipe() {
+      const name = document.getElementById("name").value.trim();
+      if (!name) {
+        alert("Veuillez entrer votre prénom !");
+        return;
+      }
+      if (distribution.length === 0) {
+        document.getElementById("result").innerHTML = "Toutes les équipes sont déjà complètes !";
+        return;
+      }
+      // Prendre une équipe au hasard parmi les restantes
+      const team = distribution.pop();
+      document.getElementById("result").innerHTML = `👉 ${name}, tu es dans l'équipe ${team} !`;
+    }
+  </script>
+</body>
+</html>
